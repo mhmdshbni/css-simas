@@ -1,0 +1,277 @@
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+.dashboard-header {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  margin: 0 0 5px 0;
+  color: #1a237e;
+  font-weight: 700;
+}
+
+.dashboard-header p {
+  margin: 0;
+  color: #666;
+  font-size: 1rem;
+}
+
+/* Grid container utama */
+.dashboard-container > .MuiGrid-container {
+  gap: 20px;
+}
+
+.dashboard-container > .MuiGrid-container > .MuiGrid-item {
+  padding: 0 !important;
+}
+
+/* Stat Cards - diatur dalam grid horizontal */
+.dashboard-container > .MuiGrid-container:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 0 !important;
+}
+
+.dashboard-container > .MuiGrid-container:first-of-type > .MuiGrid-item {
+  width: 100% !important;
+  flex-basis: auto !important;
+}
+
+/* ===== BACKGROUND STAT CARD FULL BIRU LANGIT ===== */
+.stat-card {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: linear-gradient(
+    135deg,
+    #e0f2fe 0%,
+    #bae6fd 100%
+  ); /* Biru langit */
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* HAPUS garis atas yang sebelumnya */
+.stat-card::before {
+  display: none; /* Hapus garis atas */
+}
+
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #1e40af; /* Warna teks lebih gelap untuk kontras */
+  font-size: 0.9rem;
+}
+
+.stat-card-header svg {
+  color: #1e40af; /* Warna icon disesuaikan */
+}
+
+.stat-card-value {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #1e3a8a; /* Warna value lebih gelap */
+}
+
+/* ===== BACKGROUND CARD CONTENT JUGA BIRU LANGIT ===== */
+.stat-card .MuiCardContent-root {
+  background: linear-gradient(
+    135deg,
+    #e0f2fe 0%,
+    #bae6fd 100%
+  ); /* Biru langit */
+  border-radius: 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Layout utama - dua kolom */
+.dashboard-container > .MuiGrid-container:last-of-type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 0 !important;
+}
+
+.dashboard-container > .MuiGrid-container:last-of-type > .MuiGrid-item {
+  width: 100% !important;
+  flex-basis: auto !important;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Panel Cards - TETAP PUTIH */
+.panel-card {
+  margin-bottom: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: white; /* Pastikan panel cards tetap putih */
+}
+
+.panel-card .MuiCardContent-root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: white; /* Pastikan content panel cards tetap putih */
+}
+
+.panel-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #1a237e;
+  font-size: 1.1rem;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.panel-card-header svg {
+  color: #1976d2;
+}
+
+/* Chart Containers */
+.pie-chart-container,
+.bar-chart-container {
+  width: 100%;
+  height: 250px;
+  flex: 1;
+  margin-top: 10px;
+}
+
+/* List Items */
+.panel-card .MuiList-root {
+  flex: 1;
+  padding: 0;
+}
+
+.panel-card .MuiListItem-root {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.panel-card .MuiListItem-root:last-child {
+  border-bottom: none;
+}
+
+.panel-card .MuiListItemText-primary {
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.panel-card .MuiListItemText-secondary {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.panel-card .MuiIconButton-root {
+  color: #1976d2;
+  padding: 4px;
+}
+
+/* Legend dan Tooltip Charts */
+.recharts-legend-wrapper {
+  padding-top: 10px !important;
+}
+
+.recharts-default-legend {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.recharts-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Footer */
+.dashboard-footer {
+  margin-top: 30px;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+  color: #777;
+  border-top: 1px solid #ddd;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dashboard-container > .MuiGrid-container:last-of-type {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .dashboard-container > .MuiGrid-container:first-of-type {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .stat-card-value {
+    font-size: 1.8rem;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .pie-chart-container,
+  .bar-chart-container {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-container {
+    padding: 10px;
+  }
+
+  .panel-card .MuiCardContent-root {
+    padding: 15px;
+  }
+
+  .stat-card-value {
+    font-size: 1.6rem;
+  }
+}
